@@ -7,7 +7,7 @@ let PANEL_COLOR = Color(red: 0.15, green: 0.15, blue: 0.18)
 let ACCENT_RED = Color(red: 0.8, green: 0.2, blue: 0.2)
 let TEXT_COLOR = Color.white.opacity(0.9)
 
-@available(macOS 26.0, *)
+@available(macOS 13.0, *)
 struct ContentView: View {
 
     @StateObject var settings = CaptureSettings.shared
@@ -421,7 +421,7 @@ struct ContentView: View {
     func startDirectCapture() {
         guard let app = NSWorkspace.shared.frontmostApplication,
               app.processIdentifier != NSRunningApplication.current.processIdentifier else {
-            alertMessage = "Please switch to the target window before the countdown ends."
+            alertMessage = "Click on the app/window you want to enhance during the countdown. MetalGoose cannot capture itself."
             showAlert = true
             return
         }
@@ -502,7 +502,9 @@ struct ContentView: View {
             }
 
         } else {
-            alertMessage = "Failed to start capture. Make sure you have Screen Recording permission."
+            // Get the actual error from the engine
+            let engineError = renderer.getLastError() ?? "Unknown error"
+            alertMessage = "Failed to start capture: \(engineError)\n\nTry: Quit app → Re-grant Screen Recording in System Settings → Relaunch"
             showAlert = true
             renderer.detachWindow()
         }

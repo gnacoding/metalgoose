@@ -430,7 +430,7 @@ void Engine::ensureScaledOutputTexture(size_t outputWidth, size_t outputHeight) 
 
 #if HAS_METALFX
 void Engine::ensureScaler(size_t inputWidth, size_t inputHeight, size_t outputWidth, size_t outputHeight) {
-    if (@available(macOS 26.0, *)) {
+    if (@available(macOS 13.0, *)) {
     } else {
         spatialScaler_ = nil;
         scaledOutputTexture_ = nil;
@@ -456,6 +456,7 @@ void Engine::ensureScaler(size_t inputWidth, size_t inputHeight, size_t outputWi
     
     desc.colorProcessingMode = MTLFXSpatialScalerColorProcessingModePerceptual;
 
+    // Metal 4 FX support - requires macOS 26+ SDK
     if (@available(macOS 26.0, *)) {
         if ([MTLFXSpatialScalerDescriptor supportsMetal4FX:device_]) {
             NSLog(@"MetalGoose: Using Metal 4 enhanced MetalFX path");
@@ -540,7 +541,7 @@ id<MTLTexture> Engine::processFrame(id<MTLTexture> inputTexture, id<MTLCommandBu
         bool useMetalFX = (config_.upscaleMode == UpscaleMode::MetalFX || 
                            config_.upscaleMode == UpscaleMode::CAS);
 #if HAS_METALFX
-        if (@available(macOS 26.0, *)) {
+        if (@available(macOS 13.0, *)) {
             if (useMetalFX && scaledOutputTexture_) {
                 ensureScaler(result.width, result.height, outputWidth, outputHeight);
                 if (spatialScaler_) {

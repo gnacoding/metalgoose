@@ -4,10 +4,10 @@ struct MetalGooseApp: App {
     init() {}
     var body: some Scene {
         WindowGroup {
-            if #available(macOS 26.0, *) {
+            if #available(macOS 13.0, *) {
                 ContentView()
             } else {
-                Text("MetalGoose requires macOS 26.0 or newer")
+                Text("MetalGoose requires macOS 13.0 or newer")
                     .padding()
             }
         }

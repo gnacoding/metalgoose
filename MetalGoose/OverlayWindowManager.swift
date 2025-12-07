@@ -26,7 +26,7 @@ struct OverlayWindowConfig {
     }
 }
 
-@available(macOS 26.0, *)
+@available(macOS 13.0, *)
 @MainActor
 final class OverlayWindowManager: ObservableObject {
     @Published private(set) var isActive: Bool = false
@@ -253,7 +253,7 @@ final class OverlayWindowManager: ObservableObject {
     }
 }
 
-@available(macOS 26.0, *)
+@available(macOS 13.0, *)
 extension OverlayWindowManager {
     func createTexture(
         width: Int, height: Int,
