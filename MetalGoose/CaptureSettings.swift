@@ -3,7 +3,7 @@ import SwiftUI
 import MetalFX
 
 
-@available(macOS 26.0, *)
+@available(macOS 13.0, *)
 final class CaptureSettings: ObservableObject {
     static let shared = CaptureSettings()
     
@@ -444,7 +444,7 @@ struct QualityProfile {
     let temporalBlend: Float
 }
 
-@available(macOS 26.0, *)
+@available(macOS 13.0, *)
 extension CaptureSettings.QualityMode {
     var profile: QualityProfile {
         switch self {

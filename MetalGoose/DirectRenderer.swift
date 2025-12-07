@@ -5,7 +5,7 @@ import MetalKit
 import IOSurface
 import QuartzCore
 
-@available(macOS 26.0, *)
+@available(macOS 13.0, *)
 @MainActor
 final class DirectRenderer: NSObject, MTKViewDelegate {
     private(set) var currentFPS: Float = 0
@@ -440,9 +440,14 @@ final class DirectRenderer: NSObject, MTKViewDelegate {
         guard let engine else { return DirectEngineStats() }
         return DirectEngine_GetStats(engine)
     }
-    
+
     func resetStats() {
         guard let engine else { return }
         DirectEngine_ResetStats(engine)
+    }
+
+    func getLastError() -> String? {
+        guard let engine else { return nil }
+        return DirectEngine_GetLastError(engine) as String?
     }
 }
